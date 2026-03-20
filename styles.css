@@ -1,0 +1,1499 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --bg-secondary: rgba(255, 255, 255, 0.95);
+    --bg-tertiary: white;
+    --text-primary: #333;
+    --text-secondary: #555;
+    --text-inverse: white;
+    --border-color: #e0e0e0;
+    --accent-color: #667eea;
+    --accent-gradient: linear-gradient(45deg, #667eea, #764ba2);
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --success-color: #27ae60;
+    --error-color: #e74c3c;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-primary);
+    min-height: 100vh;
+    color: var(--text-primary);
+    transition: background 0.3s ease;
+}
+
+body.dark-mode {
+    --bg-primary: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    --bg-secondary: rgba(30, 30, 46, 0.95);
+    --bg-tertiary: #2a2a3e;
+    --text-primary: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    --text-inverse: #1a1a2e;
+    --border-color: #444;
+    --accent-color: #7c3aed;
+    --accent-gradient: linear-gradient(45deg, #7c3aed, #a855f7);
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --success-color: #22c55e;
+    --error-color: #ef4444;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Styles */
+.header {
+    background: var(--bg-secondary);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px var(--shadow-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.theme-toggle:hover {
+    background: var(--border-color);
+    transform: rotate(180deg);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.username {
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.credits {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--border-color);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.credits-icon {
+    font-size: 1.2rem;
+}
+
+.logout-btn, .login-btn {
+    background: var(--accent-gradient);
+    color: var(--text-inverse);
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.logout-btn:hover, .login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Main Navigation */
+.main-nav {
+    background: var(--bg-secondary);
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+}
+
+.main-nav .container {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    background: var(--bg-tertiary);
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+    padding: 0.7rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background: var(--accent-gradient);
+    color: var(--text-inverse);
+    transform: translateY(-2px);
+}
+
+/* Modal Styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--bg-tertiary);
+    padding: 2rem;
+    border-radius: 15px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    animation: slideIn 0.3s ease-out;
+    color: var(--text-primary);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.auth-tabs {
+    display: flex;
+    margin-bottom: 2rem;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 0.8rem;
+    border: none;
+    background: var(--border-color);
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    color: var(--text-primary);
+}
+
+.tab-btn:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+.tab-btn:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+.tab-btn.active {
+    background: var(--accent-gradient);
+    color: var(--text-inverse);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: var(--text-secondary);
+}
+
+.form-group input {
+    padding: 0.8rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.submit-btn {
+    background: var(--accent-gradient);
+    color: var(--text-inverse);
+    border: none;
+    padding: 0.8rem;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.submit-btn.secondary {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 2px solid var(--accent-color);
+}
+
+.submit-btn.secondary:hover {
+    background: var(--accent-color);
+    color: var(--text-inverse);
+}
+
+.error-message {
+    color: var(--error-color);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.game-message.error {
+    color: var(--error-color);
+}
+
+.success-message {
+    color: var(--success-color);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+/* Admin Panel Styles */
+.admin-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg-tertiary);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    z-index: 1001;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: slideIn 0.3s ease-out;
+    color: var(--text-primary);
+    display: none;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.close-admin {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: color 0.3s;
+}
+
+.close-admin:hover {
+    color: var(--text-primary);
+}
+
+.admin-section {
+    margin-bottom: 2rem;
+}
+
+.admin-section h3 {
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+.advanced-section h3 {
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+.advanced-content h4 {
+    margin: 1.5rem 0 1rem 0;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.admin-btn {
+    background: var(--accent-gradient);
+    color: var(--text-inverse);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.admin-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.admin-btn.danger {
+    background: linear-gradient(45deg, #e74c3c, #c0392b);
+}
+
+.admin-btn.danger:hover {
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+}
+
+.advanced-section {
+    border-top: 2px solid var(--border-color);
+    padding-top: 1rem;
+}
+
+.generated-code {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    font-family: monospace;
+    word-break: break-all;
+    color: var(--text-primary);
+}
+
+#accountActionResult {
+    margin-top: 1rem;
+    padding: 0.8rem;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+#accountActionResult.success {
+    background: var(--success-color);
+    color: white;
+}
+
+#accountActionResult.error {
+    background: var(--error-color);
+    color: white;
+}
+
+#accountsList {
+    margin-top: 1rem;
+    max-height: 200px;
+    overflow-y: auto;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.account-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.account-item:last-child {
+    border-bottom: none;
+}
+
+.account-info {
+    flex: 1;
+}
+
+.account-username {
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.account-credits {
+    color: var(--text-secondary);
+}
+
+/* Custom Scrollbar for Admin Panel */
+.admin-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+.admin-panel::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 4px;
+}
+
+.admin-panel::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 4px;
+}
+
+.admin-panel::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-gradient);
+}
+
+/* Main Content Styles */
+.main-content {
+    padding: 2rem 0;
+}
+
+.page {
+    background: var(--bg-secondary);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 5px 15px var(--shadow-color);
+    color: var(--text-primary);
+}
+
+.page h2 {
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+/* Admin Access Button */
+.admin-section {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.admin-access-btn {
+    background: var(--accent-gradient);
+    color: var(--text-inverse);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.admin-access-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.stat-card {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+.stat-card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+/* Games Grid */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.game-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 2px solid #f0f0f0;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border-color: #667eea;
+}
+
+.game-card h3 {
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.game-card p {
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.play-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.play-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Leaderboard */
+.leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.leaderboard-item {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.leaderboard-rank {
+    font-weight: bold;
+    color: #667eea;
+    font-size: 1.2rem;
+}
+
+.leaderboard-name {
+    flex: 1;
+    margin: 0 1rem;
+}
+
+.leaderboard-credits {
+    font-weight: bold;
+    color: #27ae60;
+}
+
+/* Game Container */
+.game-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.back-btn {
+    background: #f0f0f0;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.back-btn:hover {
+    background: #e0e0e0;
+}
+
+.game-area {
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Admin Access Button (Hidden) */
+.admin-access {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 999;
+}
+
+/* Profile Page Styles */
+.profile-container {
+    display: grid;
+    gap: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.profile-section {
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.profile-section h3 {
+    margin: 0 0 1.5rem 0;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+}
+
+.profile-info {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.profile-avatar {
+    text-align: center;
+}
+
+.avatar-placeholder {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin: 0 auto 1rem;
+    border: 2px solid var(--border-color);
+}
+
+.change-avatar-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s ease;
+}
+
+.change-avatar-btn:hover {
+    background: var(--primary-hover);
+}
+
+.profile-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.btn-small {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s ease;
+    margin-top: 0.5rem;
+}
+
+.btn-small:hover {
+    background: var(--primary-hover);
+}
+
+.friends-container {
+    display: grid;
+    gap: 2rem;
+}
+
+.friends-grid,
+.requests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    min-height: 60px;
+}
+
+.friend-card,
+.request-card {
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.friend-card h5,
+.request-card h5 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+}
+
+.friend-card p,
+.request-card p {
+    margin: 0 0 1rem 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.friend-actions,
+.request-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.accept-btn,
+.reject-btn,
+.remove-btn {
+    background: var(--success-color);
+    color: white;
+    border: none;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background 0.3s ease;
+}
+
+.reject-btn,
+.remove-btn {
+    background: var(--danger-color);
+}
+
+.accept-btn:hover {
+    background: #27ae60;
+}
+
+.reject-btn:hover,
+.remove-btn:hover {
+    background: #c0392b;
+}
+
+.add-friend {
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+}
+
+.add-friend .form-group {
+    display: flex;
+    gap: 0.5rem;
+    align-items: end;
+}
+
+.add-friend input {
+    flex: 1;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-secondary);
+    font-style: italic;
+    padding: 2rem;
+}
+
+@media (max-width: 768px) {
+    .profile-info {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .friends-grid,
+    .requests-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .add-friend .form-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* Setup Guide Styles */
+.setup-guide {
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    margin-top: 1rem;
+}
+
+.setup-guide details {
+    margin-bottom: 1rem;
+}
+
+.setup-guide summary {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    transition: background 0.3s ease;
+}
+
+.setup-guide summary:hover {
+    background: var(--primary-hover);
+}
+
+.setup-guide ol {
+    margin: 0.5rem 0 0 1.5rem;
+    color: var(--text-secondary);
+}
+
+.setup-guide li {
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.setup-guide a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.setup-guide a:hover {
+    text-decoration: underline;
+}
+
+/* Account Actions */
+.account-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .header .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .main-nav .container {
+        justify-content: center;
+    }
+    
+    .nav-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        padding: 1.5rem;
+    }
+    
+    .admin-panel {
+        width: 95%;
+        padding: 1.5rem;
+    }
+}
+
+/* Game Specific Styles */
+.tictactoe-board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 5px;
+    background: #333;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.tictactoe-cell {
+    background: white;
+    border: none;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.tictactoe-cell:hover {
+    background: #f0f0f0;
+}
+
+.tictactoe-cell:disabled {
+    cursor: not-allowed;
+}
+
+.snake-game {
+    text-align: center;
+}
+
+.snake-canvas {
+    border: 2px solid #333;
+    background: #111;
+}
+
+.clicker-game {
+    text-align: center;
+}
+
+.clicker-area {
+    position: relative;
+    margin: 2rem auto;
+    text-align: center;
+}
+
+.clicker-button {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    margin: 0 auto;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.clicker-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.clicker-button:active {
+    transform: scale(0.95);
+}
+
+.clicker-effects {
+    position: relative;
+    height: 50px;
+    pointer-events: none;
+}
+
+.click-effect {
+    position: absolute;
+    color: #4CAF50;
+    font-weight: bold;
+    font-size: 1.2rem;
+    animation: floatUp 1s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-50px) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* Battle Arena Game Styles */
+.battle-arena-game {
+    text-align: center;
+}
+
+.battle-arena-container {
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.battle-canvas {
+    border: 2px solid var(--accent-color);
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+    background: #0a0a0a;
+}
+
+.battle-instructions {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.player-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.player1-controls h4 {
+    color: #ff4444;
+    margin-bottom: 0.5rem;
+}
+
+.player2-controls h4 {
+    color: #4444ff;
+    margin-bottom: 0.5rem;
+}
+
+.player-controls p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.player1-stats {
+    color: #ff4444;
+}
+
+.player2-stats {
+    color: #4444ff;
+}
+
+/* Alien Invasion Game Styles */
+.alien-invasion-game {
+    text-align: center;
+}
+
+.alien-game-container {
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.alien-canvas {
+    border: 2px solid var(--accent-color);
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+    background: #000033;
+}
+
+/* Own a Kingdom Game Styles */
+.ownakingdom-game {
+    text-align: center;
+}
+
+.kingdom-container {
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.kingdom-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 40px);
+    grid-template-rows: repeat(10, 40px);
+    gap: 2px;
+    margin: 1rem auto;
+    background: #8B7355;
+    padding: 10px;
+    border-radius: 8px;
+    border: 3px solid #654321;
+}
+
+.kingdom-cell {
+    background: #90EE90;
+    border: 1px solid #7CFC00;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.2s ease;
+}
+
+.kingdom-cell:hover {
+    background: #98FB98;
+    transform: scale(1.05);
+}
+
+.king.admin-btn.danger {
+    background: #e74c3c;
+    color: white;
+    border-color: #c0392b;
+}
+
+.admin-btn.danger:hover {
+    background: #c0392b;
+    border-color: #a02d2d;
+}
+
+.kingdom-cell.house {
+    background: #DEB887;
+    border-color: #D2691E;
+}
+
+.kingdom-cell.farm {
+    background: #F0E68C;
+    border-color: #DAA520;
+}
+
+.kingdom-cell.mine {
+    background: #A9A9A9;
+    border-color: #696969;
+}
+
+.kingdom-cell.castle {
+    background: #FFE4B5;
+    border-color: #DEB887;
+}
+
+.kingdom-controls {
+    margin: 1rem 0;
+}
+
+.building-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.kingdom-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.kingdom-btn {
+    background: var(--accent-gradient);
+    color: var(--text-inverse);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+}
+
+.kingdom-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.kingdom-btn.primary {
+    background: linear-gradient(45deg, #27ae60, #2ecc71);
+}
+
+.kingdom-btn.secondary {
+    background: linear-gradient(45deg, #f39c12, #e67e22);
+}
+
+.kingdom-info {
+    margin-top: 1rem;
+}
+
+.info-panel {
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.info-panel h4 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+}
+
+.info-panel p {
+    margin: 0.25rem 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* 2D Minecraft Game Styles */
+.minecraft-game {
+    text-align: center;
+}
+
+.minecraft-container {
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.minecraft-canvas {
+    border: 3px solid #8B4513;
+    border-radius: 4px;
+    display: block;
+    margin: 0 auto;
+    background: #87CEEB;
+    cursor: crosshair;
+}
+
+.minecraft-controls {
+    margin: 1rem 0;
+}
+
+.block-selector h4 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+}
+
+.block-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.block-btn {
+    background: linear-gradient(45deg, #8B4513, #A0522D);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.2s ease;
+    min-width: 80px;
+}
+
+.block-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+}
+
+.block-btn.active {
+    background: linear-gradient(45deg, #228B22, #32CD32);
+    box-shadow: 0 0 15px rgba(34, 139, 34, 0.5);
+}
+
+.minecraft-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.minecraft-btn {
+    background: var(--accent-gradient);
+    color: var(--text-inverse);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+}
+
+.minecraft-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.minecraft-btn.primary {
+    background: linear-gradient(45deg, #8B4513, #A0522D);
+}
+
+.minecraft-btn.secondary {
+    background: linear-gradient(45deg, #DC143C, #B22222);
+}
+
+.minecraft-info {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.minecraft-info p {
+    margin: 0.5rem 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Flappy Bird Game Styles */
+.flappybird-game {
+    text-align: center;
+}
+
+.flappy-container {
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.flappy-canvas {
+    border: 3px solid #228B22;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+    background: #87CEEB;
+    cursor: pointer;
+}
+
+.flappy-controls {
+    margin: 1rem 0;
+}
+
+.flappy-info {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.flappy-info h4 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+}
+
+.flappy-info p {
+    margin: 0.25rem 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Pac-Man Game Styles */
+.pacman-game {
+    text-align: center;
+}
+
+.pacman-container {
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.pacman-canvas {
+    border: 3px solid #0000FF;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+    background: #000;
+    cursor: pointer;
+}
+
+.pacman-controls {
+    margin: 1rem 0;
+}
+
+.pacman-info {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.pacman-info h4 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+}
+
+.pacman-info p {
+    margin: 0.25rem 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.game-message {
+    text-align: center;
+    font-size: 1.2rem;
+    margin: 1rem 0;
+    font-weight: bold;
+}
+
+.game-message.success {
+    color: #27ae60;
+}
+
+.game-message.error {
+    color: #e74c3c;
+}

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade Gaming Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header with User Info -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🎮 Arcade Hub</h1>
+            <div class="header-controls">
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <span class="username" id="displayUsername"></span>
+                    <div class="credits">
+                        <span class="credits-icon">💰</span>
+                        <span id="creditAmount">0</span>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn">Logout</button>
+                </div>
+                <button class="login-btn" id="loginBtn">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav" id="mainNav" style="display: none;">
+        <div class="container">
+            <button class="nav-btn active" data-page="home">🏠 Home</button>
+            <button class="nav-btn" data-page="games">🎯 Games</button>
+            <button class="nav-btn" data-page="leaderboard">🏆 Leaderboard</button>
+            <button class="nav-btn" data-page="profile">👤 Profile</button>
+            <button class="nav-btn" data-page="redeem">🎁 Redeem Code</button>
+        </div>
+    </nav>
+
+    <!-- Login/Register Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <h2>Welcome to Arcade Hub</h2>
+            <p style="text-align: center; margin-bottom: 1.5rem; color: var(--text-secondary);">Please sign in to access the gaming platform</p>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="register">Register</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+                <div class="error-message" id="loginError"></div>
+            </form>
+
+            <!-- Register Form -->
+            <form class="auth-form" id="registerForm" style="display: none;">
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <button type="submit" class="submit-btn">Register</button>
+                <div class="error-message" id="registerError"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Code Input Modal -->
+    <div class="modal" id="adminCodeModal" style="display: none;">
+        <div class="modal-content">
+            <h2>Enter Admin Code</h2>
+            <form id="adminCodeForm">
+                <div class="form-group">
+                    <input type="text" id="adminCodeInput" placeholder="Enter admin code">
+                </div>
+                <button type="submit" class="submit-btn">Submit</button>
+                <div class="error-message" id="adminCodeError"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel" style="display: none;">
+        <div class="admin-header">
+            <h2>🔧 Admin Panel</h2>
+            <button class="close-admin" id="closeAdmin">×</button>
+        </div>
+        
+        <!-- Basic Info (No Controls) -->
+        <div class="admin-section">
+            <h3>Admin Access Granted</h3>
+            <p>Unlock advanced controls to access admin features.</p>
+        </div>
+
+        <!-- Advanced Section -->
+        <div class="admin-section advanced-section">
+            <h3>Advanced Controls 🔒</h3>
+            <div class="advanced-content" id="advancedContent" style="display: none;">
+                <!-- Account Management -->
+                <h4>Account Management</h4>
+                <div class="form-group">
+                    <label for="targetUsername">Target Username</label>
+                    <input type="text" id="targetUsername" placeholder="Enter username (e.g., user:001)">
+                </div>
+                <div class="form-group">
+                    <label for="accountCreditAmount">Credit Amount</label>
+                    <input type="number" id="accountCreditAmount" min="0" value="10">
+                </div>
+                <button class="admin-btn" id="addCreditsBtn">Add Credits</button>
+                <button class="admin-btn" id="removeCreditsBtn">Remove Credits</button>
+                <button class="admin-btn danger" id="deleteAccountBtn">Delete Account</button>
+                <div id="accountActionResult"></div>
+                
+                <!-- GitHub Setup Guide -->
+                <h4 style="margin-top: 1.5rem;">📚 GitHub Setup Guide</h4>
+                <div class="setup-guide">
+                    <details>
+                        <summary>🚀 Quick Setup (Recommended)</summary>
+                        <ol>
+                            <li><strong>Users:</strong> Export account → Send file to admin</li>
+                            <li><strong>Admin:</strong> Import file → Manage account</li>
+                            <li><strong>Result:</strong> All accounts in one place!</li>
+                        </ol>
+                    </details>
+                    
+                    <details>
+                        <summary>🤖 Automatic GitHub Setup (Advanced)</summary>
+                        <ol>
+                            <li>Create <a href="https://github.com/settings/tokens" target="_blank">GitHub Personal Access Token</a></li>
+                            <li>Enable "gist" permissions</li>
+                            <li>Edit script.js → Replace "YOUR_GITHUB_TOKEN_HERE"</li>
+                            <li>Users can now auto-sync to GitHub</li>
+                        </ol>
+                    </details>
+                    
+                    <details>
+                        <summary>📋 Manual GitHub Upload</summary>
+                        <ol>
+                            <li>User clicks "🔄 Sync to Cloud"</li>
+                            <li>Download the GitHub sync file</li>
+                            <li>Go to <a href="https://gist.github.com" target="_blank">GitHub Gist</a></li>
+                            <li>Create new private gist → Upload file</li>
+                            <li>Share gist URL with admin</li>
+                        </ol>
+                    </details>
+                </div>
+                
+                <!-- View All Accounts -->
+                <h4 style="margin-top: 1.5rem;">View All Accounts</h4>
+                <button class="admin-btn" id="viewAccountsBtn">View Accounts</button>
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label for="importAccount">Import Account (JSON)</label>
+                    <input type="file" id="importAccount" accept=".json">
+                    <button class="admin-btn" id="importAccountBtn">📥 Import Account</button>
+                </div>
+                <div id="accountsList"></div>
+                
+                <!-- Basic Controls -->
+                <h4 style="margin-top: 1.5rem;">Quick Actions</h4>
+                <button class="admin-btn" id="addCreditBtn">Add +1 Credit to Self</button>
+                <button class="admin-btn" id="toggleInfiniteBtn">Toggle Infinite Credits</button>
+                <button class="admin-btn danger" id="emergencyResetBtn" onclick="gameManager.emergencyReset()">🚨 Emergency Reset</button>
+                
+                <!-- Credit Code Generation -->
+                <h4 style="margin-top: 1.5rem;">Credit Code Generation</h4>
+                <div class="form-group">
+                    <label for="codeCreditAmount">Credit Amount</label>
+                    <input type="number" id="codeCreditAmount" min="1" value="100">
+                </div>
+                <button class="admin-btn" id="generateCodeBtn">Generate Credit Code</button>
+                <div class="generated-code" id="generatedCode"></div>
+            </div>
+            <button class="admin-btn" id="unlockAdvancedBtn">Unlock Advanced</button>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Home Page -->
+            <div class="page" id="homePage">
+                <h2>Welcome to Arcade Hub!</h2>
+                <p>Play games for 2 credits each! Redeem codes to get credits.</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>🎮 Games Available</h3>
+                        <p> Fun Games (2 credits each)</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>🏆 Leaderboard</h3>
+                        <p>Top Players</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>💰 Credits</h3>
+                        <p>Redeem codes to earn</p>
+                    </div>
+                </div>
+                <div class="admin-section">
+                    <button class="admin-access-btn" id="adminAccessBtn">🔧 Admin Access</button>
+                </div>
+            </div>
+
+            <!-- Games Page -->
+            <div class="page" id="gamesPage" style="display: none;">
+                <h2>Choose a Game</h2>
+                <div class="games-grid">
+                    <div class="game-card" data-game="tictactoe">
+                        <h3>❌⭕ Tic-Tac-Toe</h3>
+                        <p>Classic strategy game (2 credits)</p>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                    <div class="game-card" data-game="snake">
+                        <h3>🐍 Snake</h3>
+                        <p>Grow your snake and avoid walls (2 credits)</p>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                    <div class="game-card" data-game="clicker">
+                        <h3>🖱️ Clicker</h3>
+                        <p>Click as fast as you can! (2 credits)</p>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                    <div class="game-card" data-game="battlearena">
+                        <h3></h3>⚔️ Battle Arena</h3>
+                        <p>2-player combat game (2 credits)</p>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                    <div class="game-card" data-game="alieninvasion">
+                        <h3>👾 Alien Invasion</h3>
+                        <p>Defend Earth from alien attack! (2 credits)</p>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                    <div class="game-card" data-game="ownakingdom">
+                        <h3>🏰 Own a Kingdom</h3>
+                        <p>Build and manage your kingdom (2 credits)</p>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                    <div class="game-card" data-game="2dminecraft">
+                        <h3>⛏️ 2D Minecraft</h3>
+                        <p>Mine and craft in 2D! (2 credits)</p>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                    <div class="game-card" data-game="flappybird">
+                        <h3>🐦 Flappy Bird</h3>
+                        <p>Navigate through obstacles (2 credits)</p>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                    <div class="game-card" data-game="pacman">
+                        <h3>👻 Pac-Man</h3>
+                        <p>Collect dots and avoid ghosts (2 credits)</p>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Page -->
+            <div class="page" id="leaderboardPage" style="display: none;">
+                <h2>🏆 Leaderboard</h2>
+                <div class="leaderboard-list" id="leaderboardList">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+            <!-- Redeem Code Page -->
+            <div class="page" id="redeemPage" style="display: none;">
+                <h2>🎁 Redeem Code</h2>
+                <form id="redeemForm">
+                    <div class="form-group">
+                        <label for="redeemCode">Enter Code</label>
+                        <input type="text" id="redeemCode" placeholder="Enter your code here">
+                    </div>
+                    <button type="submit" class="submit-btn">Redeem</button>
+                    <div class="success-message" id="redeemSuccess"></div>
+                    <div class="error-message" id="redeemError"></div>
+                </form>
+            </div>
+
+            <!-- Profile Page -->
+            <div class="page" id="profilePage" style="display: none;">
+                <h2>👤 My Profile</h2>
+                
+                <div class="profile-container">
+                    <div class="profile-section">
+                        <h3>Account Management</h3>
+                        <div class="account-actions">
+                            <button class="btn-small" id="exportAccountBtn">📤 Export Account</button>
+                            <button class="btn-small" id="syncAccountBtn">🔄 Sync to Cloud</button>
+                            <div id="syncStatus" style="margin-top: 0.5rem;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Info Section -->
+                    <div class="profile-section">
+                        <h3>Profile Information</h3>
+                        <div class="profile-info">
+                            <div class="profile-avatar">
+                                <div class="avatar-placeholder">👤</div>
+                                <button class="change-avatar-btn">Change Avatar</button>
+                            </div>
+                            <div class="profile-details">
+                                <div class="form-group">
+                                    <label for="profileUsername">Username</label>
+                                    <input type="text" id="profileUsername" placeholder="Enter new username">
+                                    <button class="btn-small" id="changeUsernameBtn">Change</button>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileBio">Bio</label>
+                                    <textarea id="profileBio" placeholder="Tell us about yourself..." rows="3"></textarea>
+                                    <button class="btn-small" id="saveBioBtn">Save Bio</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Section -->
+                    <div class="profile-section">
+                        <h3>Security Settings</h3>
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password" id="currentPassword" placeholder="Enter current password">
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword" placeholder="Enter new password">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmNewPassword">Confirm New Password</label>
+                            <input type="password" id="confirmNewPassword" placeholder="Confirm new password">
+                        </div>
+                        <button class="submit-btn" id="changePasswordBtn">Change Password</button>
+                        <div class="error-message" id="passwordError"></div>
+                        <div class="success-message" id="passwordSuccess"></div>
+                    </div>
+
+                    <!-- Friends Section -->
+                    <div class="profile-section">
+                        <h3>Friends</h3>
+                        <div class="friends-container">
+                            <div class="friends-list">
+                                <h4>My Friends (<span id="friendsCount">0</span>)</h4>
+                                <div id="friendsList" class="friends-grid">
+                                    <!-- Friends will be displayed here -->
+                                </div>
+                            </div>
+                            
+                            <div class="friend-requests">
+                                <h4>Friend Requests (<span id="requestsCount">0</span>)</h4>
+                                <div id="requestsList" class="requests-grid">
+                                    <!-- Friend requests will be displayed here -->
+                                </div>
+                            </div>
+                            
+                            <div class="add-friend">
+                                <h4>Add Friend</h4>
+                                <div class="form-group">
+                                    <input type="text" id="friendUsername" placeholder="Enter username to add">
+                                    <button class="btn-small" id="sendFriendRequestBtn">Send Request</button>
+                                </div>
+                                <div class="error-message" id="friendError"></div>
+                                <div class="success-message" id="friendSuccess"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Containers -->
+            <div class="game-container" id="gameContainer" style="display: none;">
+                <div class="game-header">
+                    <h2 id="gameTitle"></h2>
+                    <button class="back-btn" id="backToGames">← Back to Games</button>
+                </div>
+                <div class="game-area" id="gameArea">
+                    <!-- Game content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Hidden Admin Access Button -->
+    <div class="admin-access" id="adminAccess" style="display: none;"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
